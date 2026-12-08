@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Constitution Academy: caselaw, law books, study materials and resources. Find us on Patreon, Payhip, YouTube, Facebook and TikTok.">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="Constitution Academy">
+<meta property="og:description" content="Caselaw, law books, study materials and resources.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Crect x='-12' y='-12' width='24' height='24' fill='%230A0A0A'/%3E%3Cpath fill='%23C9A04A' d='M0,-10 L2.29,-3.16 9.51,-3.09 3.71,1.21 5.88,8.09 0,3.9 -5.88,8.09 -3.71,1.21 -9.51,-3.09 -2.29,-3.16Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Constitution Academy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; }
+  img { max-width: 100%; }
+  /* Single committed look: black ground, gold accents, white type. */
+  :root {
+    color-scheme: dark;
+    --black: #0A0A0A;
+    --panel: #111110;
+    --gold: #C9A04A;
+    --gold-bright: #E2BC68;
+    --gold-line: rgba(201, 160, 74, 0.38);
+    --white: #F5F3EC;
+    --muted: #B3AFA3;
+  }
+  html, body { height: 100%; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: "EB Garamond", "Iowan Old Style", Palatino, Georgia, serif;
+    font-size: 18px;
+    line-height: 1.5;
+    padding-inline: clamp(16px, 5vw, 72px);
+    display: grid;
+    align-items: center;
+  }
+
+  .stage {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-block: clamp(28px, 6vh, 64px);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(32px, 6vh, 56px);
+  }
+
+  /* ---------- Brand ---------- */
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(18px, 3.5vh, 36px);
+    text-align: center;
+  }
+  .emblem {
+    width: clamp(170px, 46vw, 230px);
+    height: auto;
+    display: block;
+  }
+  .emblem use, .emblem text { fill: #C9A04A; }
+  .emblem text {
+    font-family: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+    font-weight: 700;
+    font-size: 80px;
+    font-variant-numeric: oldstyle-nums;
+    letter-spacing: -1px;
+  }
+  .wordmark {
+    width: 100%;
+    max-width: 520px;
+    border-block: 1px solid var(--gold-line);
+    padding-block: clamp(14px, 2.6vh, 26px);
+  }
+  h1 {
+    margin: 0;
+    font-family: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(1.55rem, 7.4vw, 2.5rem);
+    line-height: 1.22;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    /* letter-spacing adds a trailing gap; nudge to keep it optically centered */
+    padding-left: 0.16em;
+  }
+  h1 span { display: block; }
+  .maxim {
+    margin: 0;
+    max-width: 44ch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .maxim p { margin: 0; text-wrap: balance; }
+  .maxim .latin { color: var(--white); font-style: italic; font-size: 1.12rem; line-height: 1.45; }
+  .maxim .english { color: var(--muted); font-size: 0.98rem; line-height: 1.5; }
+
+  .divider { display: none; background: var(--gold-line); }
+
+  /* ---------- Links ---------- */
+  nav { display: flex; flex-direction: column; gap: clamp(22px, 4vh, 40px); width: 100%; max-width: 560px; margin-inline: auto; }
+  .group { display: flex; flex-direction: column; }
+  h2 {
+    margin: 0 0 6px;
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--gold-line); }
+  li { border-bottom: 1px solid var(--gold-line); }
+
+  a.entry {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: clamp(12px, 1.6vw, 20px);
+    padding: clamp(11px, 2vh, 18px) 6px;
+    color: var(--white);
+    text-decoration: none;
+    transition: background-color .2s ease, padding-left .2s ease;
+  }
+  .entry .name {
+    display: block;
+    font-family: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color .2s ease;
+  }
+  .entry .where {
+    display: block;
+    color: var(--muted);
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+  .entry .icon {
+    width: clamp(28px, 2.2vw, 34px);
+    height: auto;
+    aspect-ratio: 1;
+    color: var(--gold);
+    transition: color .2s ease;
+  }
+  a.entry:hover .icon, a.entry:focus-visible .icon { color: var(--gold-bright); }
+  .entry .arrow {
+    width: 26px; height: 12px;
+    color: var(--gold);
+    transition: transform .2s ease, color .2s ease;
+  }
+  a.entry:hover, a.entry:focus-visible { background: var(--panel); padding-left: 14px; }
+  a.entry:hover .name, a.entry:focus-visible .name { color: var(--gold-bright); }
+  a.entry:hover .arrow, a.entry:focus-visible .arrow { transform: translateX(5px); color: var(--gold-bright); }
+  a.entry:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.75rem;
+    text-wrap: balance;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  footer b { color: var(--gold); font-weight: 400; }
+
+  /* ---------- Landscape / 16:9 ---------- */
+  @media (min-width: 760px) and (orientation: landscape) {
+    .stage {
+      grid-template-columns: 1fr 1px 1fr;
+      column-gap: clamp(36px, 5.5vw, 96px);
+      row-gap: clamp(20px, 4vh, 40px);
+      align-items: center;
+    }
+    .divider { display: block; align-self: stretch; }
+    .emblem { width: clamp(180px, min(21vw, 38vh), 330px); }
+    h1 { font-size: clamp(1.6rem, min(3vw, 5.6vh), 2.9rem); }
+    nav { margin-inline: 0; }
+    footer { grid-column: 1 / -1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a.entry, .entry .name, .entry .icon, .entry .arrow { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <header class="brand">
+    <svg class="emblem" viewBox="-112 -112 224 224" role="img" aria-label="1776 encircled by thirteen stars">
+      <defs>
+        <path id="star" d="M0,-10 L2.29,-3.16 9.51,-3.09 3.71,1.21 5.88,8.09 0,3.9 -5.88,8.09 -3.71,1.21 -9.51,-3.09 -2.29,-3.16Z"/>
+      </defs>
+      <g fill="#C9A04A" style="fill:#C9A04A">
+        <use href="#star" transform="rotate(0) translate(0,-98) rotate(0)"/>
+        <use href="#star" transform="rotate(27.692) translate(0,-98) rotate(-27.692)"/>
+        <use href="#star" transform="rotate(55.385) translate(0,-98) rotate(-55.385)"/>
+        <use href="#star" transform="rotate(83.077) translate(0,-98) rotate(-83.077)"/>
+        <use href="#star" transform="rotate(110.769) translate(0,-98) rotate(-110.769)"/>
+        <use href="#star" transform="rotate(138.462) translate(0,-98) rotate(-138.462)"/>
+        <use href="#star" transform="rotate(166.154) translate(0,-98) rotate(-166.154)"/>
+        <use href="#star" transform="rotate(193.846) translate(0,-98) rotate(-193.846)"/>
+        <use href="#star" transform="rotate(221.538) translate(0,-98) rotate(-221.538)"/>
+        <use href="#star" transform="rotate(249.231) translate(0,-98) rotate(-249.231)"/>
+        <use href="#star" transform="rotate(276.923) translate(0,-98) rotate(-276.923)"/>
+        <use href="#star" transform="rotate(304.615) translate(0,-98) rotate(-304.615)"/>
+        <use href="#star" transform="rotate(332.308) translate(0,-98) rotate(-332.308)"/>
+      </g>
+      <text x="0" y="24" fill="#C9A04A" style="fill:#C9A04A" text-anchor="middle" textLength="148" lengthAdjust="spacingAndGlyphs">1776</text>
+    </svg>
+
+    <div class="wordmark">
+      <h1><span>Constitution</span><span>Academy</span></h1>
+    </div>
+
+    <blockquote class="maxim">
+      <p class="latin" lang="la">Multa ignoramus qu&aelig; nobis non laterent si Veterum Lectio nobis fuit familiaris.</p>
+      <p class="english">We are ignorant of many things which would not be hidden from us if the reading of the ancients were familiar to us.</p>
+    </blockquote>
+  </header>
+
+  <div class="divider" role="presentation"></div>
+
+  <nav aria-label="Constitution Academy links">
+    <section class="group" aria-labelledby="h-support">
+      <h2 id="h-support">Start learning</h2>
+      <ul>
+        <li>
+          <a class="entry" href="https://www.patreon.com/c/constitutionacademy" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M7 20.5h10M4.5 6.5h15"/><path d="M5 6.5l-3 7a3 3 0 0 0 6 0zM19 6.5l-3 7a3 3 0 0 0 6 0z"/></svg>
+            <span><span class="name">Patreon</span><span class="where">Caselaw, law books, study materials, resources</span></span>
+            <svg class="arrow" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h24M19 1l5 5-5 5"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="entry" href="https://payhip.com/constitutionacademy" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 4.8v13.4c4-.3 7 .2 9 1.8 2-1.6 5-2.1 9-1.8V4.8c-4-.3-7 .2-9 1.7zM12 6.5V20"/></svg>
+            <span><span class="name">Books</span><span class="where">Physical Books</span></span>
+            <svg class="arrow" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h24M19 1l5 5-5 5"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="entry" href="https://www.youtube.com/@constitutionacademy" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.3v7.4l6-3.7z"/></svg>
+            <span><span class="name">YouTube</span><span class="where">@constitutionacademy</span></span>
+            <svg class="arrow" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h24M19 1l5 5-5 5"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="entry" href="https://www.facebook.com/constitutionacademy" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M2.8 19.5c.4-3.6 2.9-5.6 6.2-5.6s5.8 2 6.2 5.6"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8M18 14.6c1.8.9 2.9 2.6 3.2 4.9"/></svg>
+            <span><span class="name">Facebook</span><span class="where">facebook.com/constitutionacademy</span></span>
+            <svg class="arrow" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h24M19 1l5 5-5 5"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="entry" href="https://www.tiktok.com/@constitutionacademy" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10.5 9.2v5.6l4.4-2.8z"/><path d="M10.8 5h2.4"/></svg>
+            <span><span class="name">TikTok</span><span class="where">@constitutionacademy</span></span>
+            <svg class="arrow" viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h24M19 1l5 5-5 5"/></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </nav>
+
+  <footer>Constitution Academy <b>&#9733;</b> Official links</footer>
+</div>
+</body>
+</html>
